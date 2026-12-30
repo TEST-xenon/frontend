@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Configuration - encrypp.com</title>
+</head>
+
+<body>
+    <main>
+        <section>
+            <h2>Connect Your Domain</h2>
+            <p>Enter the domain you want to use with Mailry.</p>
+
+            <h3>encrypp.com</h3>
+            <p>Status: Pending Verification</p>
+        </section>
+
+        <section>
+            <h2>DNS Configuration</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Host</th>
+                        <th>Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- DKIM: ED25519 -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>v1-ed25519-20261230._domainkey.encrypp.com.</td>
+                        <td>v=DKIM1; k=ed25519; h=sha256; p=ikiaAzpU+4A1jtlixDUAzG/4t4tFczYo7an4Bi6/ty8=</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- DKIM: RSA -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>v1-rsa-20261230._domainkey.encrypp.com.</td>
+                        <td>v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzSqNYZmXMzexPhnnAwMImpHLSI1PncXSHWu6/jWOhhhrFLDgneRGqv5SnbFr/nzF996TVR1KpylL3aK83Zp6F1Wibs6XfLY6R7GDfC6t266CN/ASYkvkrMgLIs0euJ2X4JdGcmUcripnXR8TF77xXtX80niPSZQdrLVZwNzXBkLJ575gizEkbf8IMhkUdhwCc7VQp8O6k7OyQpvDowUFP1r1rWH9BnOyWvI7dgzwXkjOFS0XmQ7vn0L9FHi62IYkq4D/hGEB3HajVkUr+GXxKReW3BGjVFE/1fnzI89OBffaXGw5arbfWFEODHwtUdL3RrVtuNOFdFmP8WLw2gU4dwIDAQAB</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- SPF -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>encrypp.com.</td>
+                        <td>v=spf1 mx -all</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- MX -->
+                    <tr>
+                        <td>MX</td>
+                        <td>encrypp.com.</td>
+                        <td>10 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- DMARC -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>_dmarc.encrypp.com.</td>
+                        <td>v=DMARC1; p=reject; rua=mailto:postmaster@encrypp.com</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- CalDAV -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_caldavs._tcp.encrypp.com.</td>
+                        <td>0 1 443 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- CardDAV -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_carddavs._tcp.encrypp.com.</td>
+                        <td>0 1 443 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- IMAPS -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_imaps._tcp.encrypp.com.</td>
+                        <td>0 1 993 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- JMAP -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_jmap._tcp.encrypp.com.</td>
+                        <td>0 1 443 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- POP3S -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_pop3s._tcp.encrypp.com.</td>
+                        <td>0 1 995 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- SMTP Submission -->
+                    <tr>
+                        <td>SRV</td>
+                        <td>_submissions._tcp.encrypp.com.</td>
+                        <td>0 1 465 mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- MTA-STS CNAME -->
+                    <tr>
+                        <td>CNAME</td>
+                        <td>mta-sts.encrypp.com.</td>
+                        <td>mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- MTA-STS Policy -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>_mta-sts.encrypp.com.</td>
+                        <td>v=STSv1; id=17482406982265681550</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- SMTP TLS Reporting -->
+                    <tr>
+                        <td>TXT</td>
+                        <td>_smtp._tls.encrypp.com.</td>
+                        <td>v=TLSRPTv1; rua=mailto:postmaster@encrypp.com</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- UA Auto Configuration -->
+                    <tr>
+                        <td>CNAME</td>
+                        <td>ua-auto-config.encrypp.com.</td>
+                        <td>mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <tr>
+                        <td>TXT</td>
+                        <td>_ua-auto-config.encrypp.com.</td>
+                        <td>v=UAAC1; a=sha256; d=mQ51ugAcM6K4NXMNHffIHBkGxHzgLl005sqd4sFf77Q=</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- Autoconfig -->
+                    <tr>
+                        <td>CNAME</td>
+                        <td>autoconfig.encrypp.com.</td>
+                        <td>mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <!-- Autodiscover -->
+                    <tr>
+                        <td>CNAME</td>
+                        <td>autodiscover.encrypp.com.</td>
+                        <td>mail.mailry.co.</td>
+                        <td>Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Please add these records to your domain's DNS provider.</p>
+        </section>
+    </main>
+</body>
+</html>
