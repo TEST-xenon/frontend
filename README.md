@@ -11,3 +11,9 @@ Installers, archives, signed manifests, release metadata and knowledge bundles r
 The scanner publisher reads `oss-download-host/public/` from this folder by default when the scanner checkout is its sibling (`../Encryp`). Set `PUBLISH_FRONTEND_DIR` to the absolute path of `oss-download-host/public/` on another build server. The frontend checkout must be present before publishing a release or data update.
 
 The main `encrypp.com` website's external repository is not included in this workspace; these files serve the OSS download host.
+
+The `encrypp-test.pages.dev` MCP path uses a disabled-by-default Pages Function
+under `oss-download-host/functions/`. See
+[`oss-download-host/TEST_MCP_PAGES.md`](oss-download-host/TEST_MCP_PAGES.md)
+for the test-only Cloudflare and Docker setup. Production MCP routing is not
+configured by this frontend repository.
