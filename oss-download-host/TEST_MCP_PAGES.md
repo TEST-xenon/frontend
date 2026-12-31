@@ -53,15 +53,30 @@ static HTML or 503. The second should still return the website page. Once this
 works, an MCP client can connect using the disposable test credential and run a
 public-repository scan.
 
-## OAuth boundary
+## Temporary shared Supabase OAuth configuration
 
-The existing shared Supabase project's **Site URL is `https://encrypp.com`**.
-Its OAuth Server sends consent there. Changing that shared Site URL would
-affect the production login configuration, so this test setup leaves it alone.
-Real Google/GitHub OAuth testing on `encrypp-test.pages.dev` requires a
-separate test Supabase project configured with that Site URL and callback
-`https://encrypp-test.pages.dev/auth/callback`. The `MCP_TEST_AUTH_MODE` and
-test Supabase variables in `.env.pages-test` support that later switch.
+The owner has authorized temporarily using the shared Supabase project for
+this test. Supabase has one **Site URL**; the OAuth Server joins that URL with
+`/oauth/consent`. After the Pages proxy and Docker tunnel work, set the Site
+URL to `https://encrypp-test.pages.dev`. Keep the OAuth Server Authorization
+Path `/oauth/consent`. Under Authentication > URL Configuration > Redirect
+URLs, retain `https://encrypp.com/auth/callback` and add the exact URL
+`https://encrypp-test.pages.dev/auth/callback`. Do not replace the production
+callback with the test one.
+
+This temporary Site URL sends **all OAuth Server consent requests** for the
+shared Supabase project to the test site, including requests from any existing
+production client. Restore `https://encrypp.com` after testing or use a
+separate Supabase project for concurrent production and test consent flows.
+The Google/GitHub provider callback to Supabase itself remains the project's
+`https://<project-ref>.supabase.co/auth/v1/callback`.
+
+Then set `MCP_TEST_AUTH_MODE=supabase`,
+`MCP_TEST_SUPABASE_PROJECT_URL=https://umbcevvtuwgmmwvpoeiw.supabase.co`,
+and the project's **publishable** key (never a secret/service-role key) in the
+ignored `.env.pages-test`, and restart the three-file Compose stack. The
+test Pages Function must already serve `/oauth/consent`, `/auth/callback`,
+`/oauth/config`, and `/auth-ui/*` before starting a real sign-in test.
 
 The same restriction applies to a real private-GitHub scan: a test GitHub App
 installation and its credentials must be configured before that path can run.
