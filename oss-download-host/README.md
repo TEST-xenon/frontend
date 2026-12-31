@@ -11,7 +11,7 @@ data/manifest.json                      signed knowledge manifest (the app's upd
 data/knowledge-<version>.json           the signed knowledge bundle
 ```
 
-`public/` holds the authored static assets (`index.html`, `_headers`, `_routes.json`, `sample-report.json`, `icon.svg`, `mcp-connect/`, `demo/`, and `fonts/`). Generated release files (`install.*`, archives, `release.json`, `SHA256SUMS`, `data/`) are staged during release by `backend/oss-build` / the scanner's `tools/publish` (`PUBLISH_FRONTEND_DIR` points here).
+`public/` holds the authored static assets (`index.html`, `_headers`, `_routes.json`, `sample-report.json`, `icon.svg`, `mcp/`, `mcp-connect/`, `demo/`, and `fonts/`). Generated release files (`install.*`, archives, `release.json`, `SHA256SUMS`, `data/`) are staged during release by `backend/oss-build` / the scanner's `tools/publish` (`PUBLISH_FRONTEND_DIR` points here).
 
 The page's demo video lives under `public/demo/`. Regenerate it with `../tools/demo-video` (see its comments in `render.mjs`).
 

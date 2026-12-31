@@ -13,7 +13,7 @@ does not run the scanner, API, or database; those stay in Docker.
 1. In **Workers & Pages > encrypp-test > Settings > Builds & deployments**, use
    the `TEST-xenon/frontend` repository with **Root directory**
    `oss-download-host` and **Build output directory** `public`. No build command
-   is needed. Confirm that `/mcp-connect/` still loads after deployment.
+   is needed. Confirm that `/mcp/` still loads as a static website page after deployment.
 2. In **Zero Trust > Networks > Tunnels**, create a remotely managed tunnel for
    this test. Create a published application with a dedicated HTTPS hostname,
    such as `mcp-test-origin.encrypp.com`, and service
@@ -44,12 +44,12 @@ Use a disposable test account/key. The local development stack starts in
 `invite_key` mode, so it cannot perform real Supabase sign-in.
 
 ```powershell
-curl.exe -i https://encrypp-test.pages.dev/mcp
-curl.exe -i https://encrypp-test.pages.dev/mcp-connect/
+curl.exe -i https://encrypp-test.pages.dev/api/mcp
+curl.exe -i https://encrypp-test.pages.dev/mcp/
 ```
 
 The first request should return an MCP authentication challenge (401), not
-static HTML or 503. The second should still return the website page. Once this
+static HTML or 503. The second should still return the static Connect MCP website page. Once this
 works, an MCP client can connect using the disposable test credential and run a
 public-repository scan.
 

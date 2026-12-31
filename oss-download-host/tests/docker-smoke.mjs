@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { proxyRequest } from "../functions/[[path]].js";
 
 const key = readFileSync("../../backend/mcp-development/secrets/local_api_key", "utf8").trim();
-const request = new Request("https://encrypp-test.pages.dev/mcp", {
+const request = new Request("https://encrypp-test.pages.dev/api/mcp", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + key,
