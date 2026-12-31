@@ -1,16 +1,18 @@
 // Test Pages project only. The MCP engine and database remain in Docker.
 const TEST_ORIGIN = "https://encrypp-test.pages.dev";
 const EXACT_PATHS = new Set([
-  "/mcp",
+  "/api/mcp",
   "/account",
+  "/research",
   "/auth-ui",
   "/oauth/consent",
   "/oauth/config",
   "/auth/callback",
   "/.well-known/oauth-protected-resource",
+  "/.well-known/oauth-protected-resource/api/mcp",
   "/.well-known/oauth-protected-resource/mcp",
 ]);
-const PREFIXES = ["/auth-ui/", "/desktop/", "/github/", "/account/", "/webhooks/github"];
+const PREFIXES = ["/auth-ui/", "/desktop/", "/github/", "/account/", "/research/", "/webhooks/github"];
 
 function isApiPath(path) {
   return EXACT_PATHS.has(path) || PREFIXES.some((prefix) => path.startsWith(prefix));
