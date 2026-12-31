@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "include": [
+    "/mcp",
+    "/oauth/consent",
+    "/oauth/config",
+    "/auth/callback",
+    "/auth-ui",
+    "/auth-ui/*",
+    "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/mcp",
+    "/account",
+    "/account/*",
+    "/desktop/*",
+    "/github/*",
+    "/webhooks/github"
+  ],
+  "exclude": []
+}
