@@ -1,0 +1,36 @@
+name: frontend-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  pages-proxy-and-static-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oss-download-host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Pages proxy and route alignment tests
+        run: node --test tests/pages-proxy.test.mjs
+      - name: Verify static Connect MCP page and config syntax
+        run: |
+          node --check "functions/[[path]].js"
+          test -f README.md
+          test -f wrangler.toml
+          test -f wrangler.worker.toml
+          test -f public/index.html
+          test -f public/_headers
+          node -e "
+            const fs = require('node:fs');
+            const routes = JSON.parse(fs.readFileSync('public/_routes.json', 'utf8'));
+            if (!Array.isArray(routes.include) || routes.include.includes('/mcp')) process.exit(1);
+            if (!fs.existsSync('public/mcp/index.html')) process.exit(1);
+            const index = fs.readFileSync('public/index.html', 'utf8');
+            if (!index.includes('/mcp/')) process.exit(1);
+          "
