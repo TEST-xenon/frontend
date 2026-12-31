@@ -2,7 +2,7 @@
 # to the first release that knows the new address. Deploy with: wrangler deploy -c wrangler.worker.toml
 # Encrypp download host: the install scripts, the release archives, SHA256SUMS and
 # the signed knowledge data, served as static files from one Cloudflare Worker.
-# The public/ folder is generated (see README.md) and is not committed.
+# Authored assets in public/ are tracked here; release artifacts are staged separately.
 name = "encryp"
 compatibility_date = "2026-12-09"
 
