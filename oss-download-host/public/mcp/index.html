@@ -118,10 +118,10 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
 <main id="main" class="wrap">
   <p class="tag">Model Context Protocol (MCP)</p>
   <h1>Connect AI tools to Encrypp without mixing up local and hosted scans.</h1>
-  <p class="lead">This page (<code>/mcp</code>) is documentation for connecting AI coding tools. The hosted streamable-HTTP MCP protocol endpoint itself is separate at <code>https://encrypp.com/api/mcp</code> (and <code>https://encrypp-test.pages.dev/api/mcp</code> in the test environment).</p>
+  <p class="lead">This page (<code>/mcp</code>) is human-readable documentation for connecting AI coding tools. The planned canonical hosted streamable-HTTP MCP protocol endpoint is <code>https://mcp.encrypp.com/mcp</code> (pending DNS/Tunnel cutover), while the current compatibility endpoint is <code>https://encrypp.com/api/mcp</code> (and <code>https://encrypp-test.pages.dev/api/mcp</code> in the development test environment).</p>
 
   <div class="notice" role="status">
-    <strong>Environment status:</strong> Static hosting serves this <code>/mcp</code> connection guide only. The hosted MCP gateway runs behind <code>/api/mcp</code> on separate backend infrastructure and requires Supabase authentication before MCP tool use. Public OAuth and GitHub App credentials are owner-configured before production launch.
+    <strong>Environment status:</strong> Static hosting serves this <code>/mcp</code> connection guide only. The hosted MCP gateway runs behind separate Oracle backend infrastructure (currently compatible via <code>/api/mcp</code>, migrating to <code>https://mcp.encrypp.com/mcp</code>) and requires Supabase OAuth authentication (<code>/oauth/consent</code>) before MCP tool use. Public OAuth, custom audience hook, DNS/Tunnel cutover, and GitHub App credentials are owner-configured before production launch.
   </div>
 
   <section class="section" aria-labelledby="components-heading">
@@ -135,9 +135,9 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
       </article>
 
       <article class="card">
-        <span class="pill pending">Protocol endpoint · /api/mcp</span>
-        <h3>2. Hosted MCP API (<code>/api/mcp</code>)</h3>
-        <p>The FastAPI MCP gateway exposes tools (<code>lookup_algorithm</code>, <code>data_status</code>, <code>start_scan</code>, <code>get_scan</code>, <code>list_findings</code>, <code>coverage_report</code>) over streamable HTTP at <code>/api/mcp</code>.</p>
+        <span class="pill pending">Protocol endpoint · mcp.encrypp.com/mcp</span>
+        <h3>2. Hosted MCP API (<code>/mcp</code> &amp; compat <code>/api/mcp</code>)</h3>
+        <p>The FastAPI MCP gateway exposes tools (<code>lookup_algorithm</code>, <code>data_status</code>, <code>pair_scanner</code>, <code>list_devices</code>, <code>revoke_device</code>, <code>start_device_repo_scan</code>, optional Oracle-hosted <code>start_scan</code>, <code>get_scan</code>, <code>list_findings</code>, <code>coverage_report</code>) over streamable HTTP. Existing <code>https://encrypp.com/api/mcp</code> remains active during migration to <code>https://mcp.encrypp.com/mcp</code>.</p>
       </article>
 
       <article class="card">
@@ -147,16 +147,16 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
       </article>
 
       <article class="card">
-        <span class="pill pending">GitHub App · Read-only</span>
-        <h3>4. GitHub repository authorization</h3>
-        <p>A separate read-only GitHub App lets the hosted fetcher clone only repositories you explicitly authorize. Revoking access immediately blocks further fetches and result reads.</p>
+        <span class="pill pending">Paired Scanner or GitHub App</span>
+        <h3>4. Local-compute GitHub &amp; folder scans</h3>
+        <p>Browser and desktop clients can pair your local scanner (<code>encrypp-inv desktop-connect --accept-github --share-results</code>) to scan authorized GitHub repositories on your own hardware using your local Git credentials—never falling back to Oracle if the scanner is offline. Browser clients remain blocked from local-folder scans and results. Separate Oracle-hosted repository cloning (<code>start_scan</code>) stays disabled while <code>GITHUB_FETCH_ENABLED=false</code>.</p>
       </article>
     </div>
   </section>
 
   <section class="section" aria-labelledby="client-config-heading">
     <h2 id="client-config-heading">Connect a hosted MCP client</h2>
-    <p class="lead">Configure your compatible desktop or browser AI client to connect via streamable HTTP to <code>/api/mcp</code> and complete the Supabase OAuth flow when prompted.</p>
+    <p class="lead">Configure your compatible desktop or browser AI client to connect via streamable HTTP (<code>https://mcp.encrypp.com/mcp</code> once cutover is live, or <code>https://encrypp.com/api/mcp</code> during migration) and complete the Supabase OAuth flow at <code>https://encrypp.com/oauth/consent</code> when prompted.</p>
     <pre><code>{
   "mcpServers": {
     "encrypp": {
@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
 
   <section class="section" aria-labelledby="local-bridge-heading">
     <h2 id="local-bridge-heading">Local folders and explicit research opt-in</h2>
-    <p class="lead">Local folders never leave your machine automatically. Desktop bridge scans require an explicit interactive <code>encrypp-inv desktop-connect --share-results</code> confirmation per scan (reduced findings only, no source bytes or absolute paths). Optional research submissions containing prompts, code context, or scan-derived details stay disabled unless explicitly enabled and confirmed by clicking to approve the exact payload at its review URL.</p>
+    <p class="lead">Desktop source files stay local and are analyzed locally on your machine. Desktop bridge scans require explicit interactive <code>encrypp-inv desktop-connect --share-results</code> approval per scan; only reduced findings you approve (no source bytes or absolute paths) are sent to Encrypp on Oracle and may be returned to your connected AI provider. Optional research submissions containing prompts, code context, or scan-derived details stay disabled unless explicitly enabled and confirmed by clicking to approve the exact payload at its review URL.</p>
     <pre><code># Local offline scan (default: local source never leaves the machine)
 encrypp --offline scan ./my-repo --format json --output report.json
 

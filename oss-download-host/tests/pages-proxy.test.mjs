@@ -78,4 +78,7 @@ test("_routes.json excludes /mcp static page and includes /api/mcp, OAuth, and r
   }
   const mcpHtml = readFileSync(new URL("../public/mcp/index.html", import.meta.url), "utf8");
   assert.ok(mcpHtml.includes("/api/mcp"));
+  assert.ok(mcpHtml.includes("https://mcp.encrypp.com/mcp"));
+  assert.ok(mcpHtml.includes("analyzed locally"));
+  assert.ok(mcpHtml.includes("Oracle"));
 });
