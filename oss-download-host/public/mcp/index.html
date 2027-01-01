@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
       <article class="card">
         <span class="pill pending">Protocol endpoint · mcp.encrypp.com/mcp</span>
         <h3>2. Hosted MCP API (<code>/mcp</code> &amp; compat <code>/api/mcp</code>)</h3>
-        <p>The FastAPI MCP gateway exposes tools (<code>lookup_algorithm</code>, <code>data_status</code>, <code>start_scan</code>, <code>get_scan</code>, <code>list_findings</code>, <code>coverage_report</code>) over streamable HTTP. Existing <code>https://encrypp.com/api/mcp</code> remains active during migration to <code>https://mcp.encrypp.com/mcp</code>.</p>
+        <p>The FastAPI MCP gateway exposes tools (<code>lookup_algorithm</code>, <code>data_status</code>, <code>pair_scanner</code>, <code>list_devices</code>, <code>revoke_device</code>, <code>start_device_repo_scan</code>, optional Oracle-hosted <code>start_scan</code>, <code>get_scan</code>, <code>list_findings</code>, <code>coverage_report</code>) over streamable HTTP. Existing <code>https://encrypp.com/api/mcp</code> remains active during migration to <code>https://mcp.encrypp.com/mcp</code>.</p>
       </article>
 
       <article class="card">
@@ -147,9 +147,9 @@ footer{border-top:1px solid var(--line-soft);padding:32px var(--edge) 48px;color
       </article>
 
       <article class="card">
-        <span class="pill pending">GitHub App · Read-only</span>
-        <h3>4. GitHub repository authorization</h3>
-        <p>A separate read-only GitHub App lets the hosted fetcher clone only repositories you explicitly authorize. Revoking access immediately blocks further fetches and result reads.</p>
+        <span class="pill pending">Paired Scanner or GitHub App</span>
+        <h3>4. Local-compute GitHub &amp; folder scans</h3>
+        <p>Browser and desktop clients can pair your local scanner (<code>encrypp-inv desktop-connect --accept-github --share-results</code>) to scan authorized GitHub repositories on your own hardware using your local Git credentials—never falling back to Oracle if the scanner is offline. Browser clients remain blocked from local-folder scans and results. Separate Oracle-hosted repository cloning (<code>start_scan</code>) stays disabled while <code>GITHUB_FETCH_ENABLED=false</code>.</p>
       </article>
     </div>
   </section>
